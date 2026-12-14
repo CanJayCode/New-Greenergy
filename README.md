@@ -1,100 +1,44 @@
-# React
+# Greenergy
 
-A modern React-based project utilizing the latest frontend technologies and tools for building responsive web applications.
+An environmental planning dashboard for Maharashtra. It maps air quality district by district and works out how many trees a plantation site needs, weighted by how polluted the local air is.
 
-## 🚀 Features
+**Live:** [greenergy-beta.vercel.app](https://greenergy-beta.vercel.app)
 
-- **React 18** - React version with improved rendering and concurrent features
-- **Vite** - Lightning-fast build tool and development server
-- **Redux Toolkit** - State management with simplified Redux setup
-- **TailwindCSS** - Utility-first CSS framework with extensive customization
-- **React Router v6** - Declarative routing for React applications
-- **Data Visualization** - Integrated D3.js and Recharts for powerful data visualization
-- **Form Management** - React Hook Form for efficient form handling
-- **Animation** - Framer Motion for smooth UI animations
-- **Testing** - Jest and React Testing Library setup
+![Greenergy dashboard overview](docs/screenshots/overview.webp)
 
-## 📋 Prerequisites
+## What it does
 
-- Node.js (v14.x or higher)
-- npm or yarn
+- **AQI heatmap.** A Leaflet map of Maharashtra's districts, coloured by live readings from the [World Air Quality Index](https://aqicn.org/api/) API. Switch between AQI, PM2.5, PM10 and NO₂. When the API is unavailable, the map falls back to static district data.
+- **Plantation calculator.** Enter a district, soil type, area, population and project length. It returns the number of trees required, the CO₂ absorbed, O₂ generated and PM2.5 removed each year, a yearly maintenance schedule, and species suited to the soil. Tree counts are multiplied by an AQI factor from 1x to 4x, so more polluted districts get more trees.
+- **Analytics.** Compare districts on AQI, soil fertility and nitrogen, phosphorus and potassium levels, with filters and charts.
+- **Sign-in.** Firebase Authentication. The dashboard, calculator, analytics and heatmap are behind a login.
 
-## 🛠️ Installation
+## Screenshots
 
-1. Install dependencies:
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
-   
-2. Start the development server:
-   ```bash
-   npm start
-   # or
-   yarn start
-   ```
+| AQI heatmap | Analytics |
+| --- | --- |
+| ![Heatmap of Maharashtra's districts coloured by AQI](docs/screenshots/aqi.webp) | ![Analytics dashboard comparing districts](docs/screenshots/analytics.webp) |
 
-## 📁 Project Structure
+![Plantation calculator showing 60,000 trees for 50 hectares in Pune](docs/screenshots/calculator.webp)
 
-```
-react_app/
-├── public/             # Static assets
-├── src/
-│   ├── components/     # Reusable UI components
-│   ├── pages/          # Page components
-│   ├── styles/         # Global styles and Tailwind configuration
-│   ├── App.jsx         # Main application component
-│   ├── Routes.jsx      # Application routes
-│   └── index.jsx       # Application entry point
-├── .env                # Environment variables
-├── index.html          # HTML template
-├── package.json        # Project dependencies and scripts
-├── tailwind.config.js  # Tailwind CSS configuration
-└── vite.config.js      # Vite configuration
-```
+## Built with
 
-## 🧩 Adding Routes
+React 18 and Vite, React Router, Tailwind CSS, Recharts for the charts, Leaflet (react-leaflet) for the map, Framer Motion for animation, and Firebase Authentication. Air-quality data comes from the WAQI API.
 
-To add new routes to the application, update the `Routes.jsx` file:
-
-```jsx
-import { useRoutes } from "react-router-dom";
-import HomePage from "pages/HomePage";
-import AboutPage from "pages/AboutPage";
-
-const ProjectRoutes = () => {
-  let element = useRoutes([
-    { path: "/", element: <HomePage /> },
-    { path: "/about", element: <AboutPage /> },
-    // Add more routes as needed
-  ]);
-
-  return element;
-};
-```
-
-## 🎨 Styling
-
-This project uses Tailwind CSS for styling. The configuration includes:
-
-- Forms plugin for form styling
-- Typography plugin for text styling
-- Aspect ratio plugin for responsive elements
-- Container queries for component-specific responsive design
-- Fluid typography for responsive text
-- Animation utilities
-
-## 📱 Responsive Design
-
-The app is built with responsive design using Tailwind CSS breakpoints.
-
-
-## 📦 Deployment
-
-Build the application for production:
+## Run it locally
 
 ```bash
-npm run build
+npm install
+npm start
 ```
-edited by shrish 
+
+Vite serves the app at `http://localhost:5173`. The app reads its keys from `.env`:
+
+- `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID`: your Firebase project, for sign-in.
+- `VITE_WAQI_TOKEN`: a free token from [aqicn.org/data-platform/token](https://aqicn.org/data-platform/token/). Without one, the app uses WAQI's demo token and static data.
+
+`npm run build` creates a production build in `dist/`.
+
+## Team
+
+Built by [CanJayCode](https://github.com/CanJayCode), [PalashKurkute](https://github.com/PalashKurkute) and [shrishpatil24](https://github.com/shrishpatil24).
